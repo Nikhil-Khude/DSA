@@ -5,6 +5,7 @@ class node:
         self.right=None
 
 class bst:
+    cnt=0
     def __init__(self):
         self.root=None
     def insert(self,new_node):
@@ -40,6 +41,16 @@ class bst:
             print(rt.data, end=" ")
             self.preorder(rt.left)
             self.preorder(rt.right)
+
+    def count_nleaf(rt,self):
+        if rt is None:
+            return
+        else:
+            self.count_nleaf(rt.left)
+            if rt.left is not None or rt.right is not None:
+                self.cnt+=1
+            self.count_nleaf(rt.right)
+
     def postorder(self,rt):
         if rt is None:
             return
@@ -47,6 +58,17 @@ class bst:
             self.postorder(rt.left)
             self.postorder(rt.right)
             print(rt.data, end=" ")
+
+    def search(self,key):
+        temp=self.root
+        while temp:
+            if temp.data==key:
+                return True
+            elif key<temp.data:
+                temp=temp.left
+            else:
+                temp=temp.right
+        return False
 
     def findminmax(self,rt):
         temp=rt
@@ -57,6 +79,19 @@ class bst:
         while temp.right is not None:
             temp=temp.right
         print("Maximum value in BST is:",temp.data)
+
+    def level_order(self,rt):
+        if rt is None:
+            print("BST is empty")
+        arr=[]
+        cut=0
+        arr.append(rt)
+        while(self.cnt<len(arr)):
+            temp=arr(self.cnt)
+            self.cnt+=1
+            print(temp.data,end=" ")
+            if temp.data
+
 b1=bst()
 b1.insert(node(100))
 b1.insert(node(10))
@@ -72,3 +107,20 @@ print("\nPostorder Traversal:-")
 b1.postorder(b1.root)
 print("\nMinimum and Maximum values in BST:")
 b1.findminmax(b1.root)
+if b1.search(65):
+    print("\n Found The Node")
+else:
+    print("\n Not Found")
+
+if b1.search(50):
+    print("\n Found The Node")
+else:
+    print("\n Not Found")
+
+print(" Total NO of Leaf Node:-",b1.cnt)
+b1.count_nleaf(b1.rt)
+print("\nTotal No Of Nodes in Subtree:",b1.cnt)
+if b1.search(50):
+    print("\n found the Node")
+else:
+    print("\nNot Found")
