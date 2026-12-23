@@ -1,12 +1,21 @@
 
+partitions = 0
+comparisons = 0
+
+
 def quick_sort(arr, low, high):
+    global partitions, comparisons
 
     if low < high:
 
         pivot = arr[high]
         i = low - 1
 
+        partitions += 1
+
         for j in range(low, high):
+
+            comparisons += 1
 
             if arr[j] < pivot:
                 i += 1
@@ -25,3 +34,5 @@ arr = list(map(int, input("Enter array elements: ").split()))
 quick_sort(arr, 0, len(arr) - 1)
 
 print("Sorted Array:", arr)
+print("Number of Partitions:", partitions)
+print("Number of Comparisons:", comparisons)
